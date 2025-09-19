@@ -3,8 +3,9 @@
     "name": "alzu-wallet-app",
     "slug": "alzu-wallet-app",
     "version": "1.0.0",
+    "bundler": "metro",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/logo.png",
     "scheme": "alzuwalletapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -16,7 +17,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.alzu.finanzas"
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +39,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ba94bba8-db2a-4e83-8b1d-3a69d250f16c"
+      }
+    },
+    "owner": "paul479"
   }
 }

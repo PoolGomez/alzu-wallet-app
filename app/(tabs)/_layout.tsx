@@ -1,43 +1,118 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import { images } from "@/constants";
+import { useAuthContext } from "@/contexts/UserContext";
+import { TabBarIconProps } from "@/type";
+import { Redirect, Tabs } from "expo-router";
+import { Image, Text, View } from "react-native";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+const TabBarIcon = ({ focused, icon, title, theme }: TabBarIconProps) => (
+  <View
+    style={{
+      flex: 1,
+      minWidth: 80,
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: "100%",
+      gap: 4,
+      marginTop: 48,
+    }}
+  >
+    <Image
+      source={icon}
+      style={
+        focused
+          ? { width: 32, height: 32, tintColor: theme.primary }
+          : { width: 28, height: 28, tintColor: theme.textLight }
+      }
+      resizeMode="contain"
+    />
+
+    <Text
+      style={
+        focused
+          ? { fontSize: 14, fontWeight: "700", color: theme.primary }
+          : { fontSize: 14, fontWeight: "700", color: theme.textLight }
+      }
+    >
+      {title}
+    </Text>
+  </View>
+);
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { current, theme } = useAuthContext();
+
+  // console.log("authContext.current:", authContext.current)
+  if (!current) return <Redirect href={"/sign-in"} />;
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
+        tabBarShowLabel: false,
+
+        tabBarStyle: {
+          borderRadius: 50,
+          // borderTopLeftRadius: 50,
+          // borderTopRightRadius: 50,
+          // borderBottomLeftRadius: 50,
+          // borderBottomRightRadius: 50,
+
+          marginHorizontal: 10,
+          height: 80,
+          // position: "absolute",
+          bottom: 10,
+          backgroundColor: "white",
+          shadowColor: "#1a1a1a",
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.1,
+          shadowRadius: 4,
+          elevation: 5,
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="statistics"
+        options={{
+          // title: "Estadisticas",
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              title="Estadísticas"
+              icon={images.trend}
+              focused={focused}
+              theme={theme}
+            />
+          ),
+        }}
+      />
+
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          // title: 'Home',
+          // title: "Index",
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              title="Inicio"
+              icon={images.home}
+              focused={focused}
+              theme={theme}
+            />
+          ),
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="profile"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          // title: "Profile",
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              title="Perfil"
+              icon={images.person}
+              focused={focused}
+              theme={theme}
+            />
+          ),
         }}
       />
     </Tabs>
